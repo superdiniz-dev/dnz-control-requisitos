@@ -11,7 +11,7 @@ no contexto de exclusão de usuário (papel), mas nasce com vocação de valer p
 avança; para o `GrupoEmpresa`, confirmado em 2026-11-13). Mecanismo concreto: o campo **Status**
 (ativo/inativo) da [entidade base](entidade-base.md), que toda entidade do sistema herda.
 
-> **Nota (2026-11-12, `BE-0002`):** as tabelas técnicas do login — claims, logins externos e
+> **Nota (2026-11-12, `BE-02`):** as tabelas técnicas do login — claims, logins externos e
 > tokens do login — não são "registro" no sentido desta regra. Elas não guardam histórico
 > financeiro, autoria nem dado de negócio: são detalhe interno do mecanismo de login, e o próprio
 > login apaga e recria essas linhas. Por isso podem ser apagadas fisicamente. A pessoa, o usuário,
