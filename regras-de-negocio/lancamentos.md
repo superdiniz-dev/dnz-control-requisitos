@@ -34,6 +34,17 @@ Um lançamento tem uma de três origens:
   Estorno errado se corrige com outro estorno sobre ele, em cadeia. Motivo: o estorno já é uma
   correção com motivo registrado — editá-lo seria corrigir a correção sem rastro. Descartado:
   janela de 1 dia como o manual. Com isso, **só o lançamento manual tem janela de edição**.
+- **Quem edita, estorna e exclui um lançamento segue a hierarquia de papéis**
+  ([`papeis-e-hierarquia.md`](papeis-e-hierarquia.md), "Hierarquia"). Além de ter a Empresa no
+  escopo, a pessoa não pode ter papel **menor** que o de quem criou o lançamento: o **Gerente não
+  edita, não estorna e não exclui lançamento criado pela Diretoria** (nem pelo Administrador).
+  Confirmado pelo desenvolvedor em 2026-12-13. Descartado: qualquer pessoa com a Empresa no escopo
+  mexer em tudo, sem olhar quem criou.
+- **Entre pessoas do mesmo papel** (ex.: dois Gerentes, duas Diretorias), uma **edita e estorna** o
+  lançamento criado pela outra, mas **não o exclui**: excluir fica só com quem criou o lançamento ou
+  com papel maior. Mesmo desenho da regra entre usuários do mesmo papel. Confirmado pelo
+  desenvolvedor em 2026-12-13. Descartados: mesmo papel exclui também; só quem criou (ou papel
+  maior) mexe no lançamento.
 
 ## Fluxo do lançamento de comprovante
 
@@ -91,6 +102,11 @@ Dentro das 24 horas após a criação, um lançamento manual errado se corrige e
 prazo, a correção segue o mesmo caminho do lançamento de comprovante:** um lançamento de
 estorno/ajuste vinculado ao original, que continua intacto. Confirmado em 2026-09-17.
 
+**Dentro das 24 horas, o lançamento manual não é estornável:** a correção é só por edição. O
+estorno passa a existir quando o prazo de edição acaba, de modo que a cada momento há um único
+caminho de correção. Confirmado pelo desenvolvedor em 2026-12-13. Descartado: permitir editar ou
+estornar à escolha dentro das 24 horas.
+
 ### Como o estorno/ajuste corrige
 
 **Anula e substitui.** Confirmado em 2026-09-18.
@@ -116,6 +132,11 @@ vigente** representando aquele pagamento (o último da cadeia), e o histórico s
 original → estorno 1 → estorno 2, cada um com seu motivo. Descartado: estornar sempre sobre o
 original, que acumularia vários estornos e exigiria regra para saber qual vale.
 
+**A lista de lançamentos mostra só os vigentes.** Confirmado pelo desenvolvedor em 2026-12-13. O
+lançamento vigente que já foi corrigido indica que tem histórico; ao abri-lo, o usuário vê a cadeia
+em ordem (original → estornos), com motivo, quem fez e quando. Descartados: listar também os
+substituídos, marcados; listar só os vigentes com filtro para incluir os substituídos.
+
 O estorno/ajuste **não é editável** após a criação (ver "Regra" acima) e fica **fora da checagem
 de duplicidade** por ID da transação (ver [`dados-do-lancamento.md`](dados-do-lancamento.md)).
 
@@ -126,6 +147,20 @@ Motivo: excluir só o original liberaria o ID da transação enquanto o estorno 
 ID) seguiria vigente — reenviar o comprovante contaria o pagamento duas vezes. Descartado: excluir
 o último elo "desfazendo" o estorno — desnecessário, porque estorno errado já se corrige com outro
 estorno, com motivo registrado.
+
+**A exclusão de lançamento entra no MVP.** Decisão do desenvolvedor em 2026-12-13: sem ela, um
+lançamento manual criado por engano, passado o prazo de edição, não teria como sair do relatório.
+
+**Numa cadeia, quem pode excluir olha quem criou o original.** A exclusão é do pagamento inteiro, e
+o pagamento é de quem o lançou: exclui quem criou o original ou quem tem papel maior que o dele,
+independentemente de quem fez os estornos. Confirmado pelo desenvolvedor em 2026-12-13.
+Descartados: exigir ter criado todos os elos; olhar quem criou o último elo.
+
+**Para estornar, vale quem criou o último elo da cadeia** (o vigente, que é o estornado). Ex.: se a
+Diretoria estornou um lançamento de Gerente, o Gerente não estorna sobre esse estorno; quem corrige
+é a Diretoria ou o Administrador. Confirmado pelo desenvolvedor em 2026-12-13. Descartado: olhar
+quem criou o original. (Editar não tem esse caso: dentro das 24 horas não há estorno, então a
+edição é sempre sobre o original.)
 
 **Estorno de item de lote pertence ao lote.** Confirmado em 2026-09-18. A cadeia inteira de um
 item (original e estornos) pertence ao mesmo `LoteLancamentos`, e excluir o lote exclui
