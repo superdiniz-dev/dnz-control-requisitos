@@ -64,6 +64,11 @@ O lançamento tem duas datas de negócio: **data/hora da transação** e **data 
 [`dados-do-lancamento.md`](dados-do-lancamento.md)). O relatório trabalha com as duas: **a data da
 transação é o padrão**, e o filtro permite gerar o mesmo relatório pela data de vencimento.
 
+**No relatório pela data de vencimento, o lançamento sem vencimento fica fora**, e o relatório
+avisa quantos ficaram de fora (ex.: "3 lançamentos sem vencimento não entram neste relatório").
+Confirmado pelo desenvolvedor em 2026-12-13. Descartado: usar a data da transação no lugar do
+vencimento.
+
 **O dia é contado no horário de Brasília (`America/Sao_Paulo`), e o período vai até 366 dias.**
 O período é de datas inteiras (início e fim inclusos), convertidas em instantes pelo horário de
 Brasília; o mesmo vale para o "mês atual" do painel e para a tolerância de 1 dia da data da
