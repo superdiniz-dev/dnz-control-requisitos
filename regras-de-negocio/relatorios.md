@@ -39,7 +39,9 @@ histórico dos lançamentos, que nunca se apaga e tem data em cada estorno e exc
 **Só a Diretoria consulta os registros, e vê os da rede inteira**, inclusive os relatórios gerados
 pelos Gerentes. O Gerente não vê registro nenhum, nem os próprios. O Administrador vê tudo, como em
 qualquer dado da rede (ver [`papeis-e-hierarquia.md`](papeis-e-hierarquia.md)). Confirmado em
-2026-09-18. Descartados: Gerente ver os registros das empresas atribuídas (passaria a ver o que a
+2026-09-18. O "tudo" do Administrador é o da rede em que ele está trabalhando na sessão,
+como em qualquer dado da rede; para ver os registros de outra rede, ele entra nela. Confirmado pelo
+desenvolvedor em 2026-12-13; descartado: ver os registros de todas as redes ao mesmo tempo. Descartados: Gerente ver os registros das empresas atribuídas (passaria a ver o que a
 Diretoria consultou) e Gerente ver só os próprios (histórico pessoal, que não é o propósito do
 registro).
 
