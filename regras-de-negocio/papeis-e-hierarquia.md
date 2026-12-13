@@ -70,6 +70,17 @@ em todas as redes de uma vez, é só do Administrador. A reativação segue a si
 [`exclusao-logica.md`](exclusao-logica.md): quem excluiu o vínculo pode reativá-lo. Descartado:
 excluir numa rede derrubar o login inteiro (a Diretoria de uma rede tiraria o acesso a outra).
 
+**Sair encerra a sessão no aparelho mesmo sem internet.** Confirmado em 2026-12-12 (APP-03). Se
+não for possível avisar o servidor, a sessão some do aparelho do mesmo jeito; falha passageira de
+conexão durante o uso não derruba a sessão.
+
+**Sair pede confirmação.** Confirmado em 2026-12-12 (APP-03). Ao tocar em "Sair", o app
+pergunta "Deseja sair?"; cancelar não faz nada e a pessoa continua onde estava. Descartado: sair
+direto, sem confirmação.
+
+**Depois de sair, o login aparece limpo, sem aviso.** Confirmado em 2026-12-12 (APP-03).
+Descartado: mostrar "Você saiu." (a pessoa acabou de confirmar que queria sair).
+
 **O papel interno não depende de vínculo: o Administrador tem acesso a todas as redes.**
 Confirmado em 2026-11-06. Ele nunca cai na recusa por "nenhum vínculo ativo"; o que tira o acesso
 dele é a exclusão da própria pessoa.
