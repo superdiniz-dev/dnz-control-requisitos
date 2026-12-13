@@ -40,6 +40,11 @@ Um lançamento tem uma de três origens:
   edita, não estorna e não exclui lançamento criado pela Diretoria** (nem pelo Administrador).
   Confirmado pelo desenvolvedor em 2026-12-13. Descartado: qualquer pessoa com a Empresa no escopo
   mexer em tudo, sem olhar quem criou.
+- **O papel de quem criou é o do momento da criação**, gravado junto com o lançamento. Se quem
+  lançou como Gerente passar depois a Diretoria, outro Gerente continua podendo editar ou estornar
+  aquele lançamento (e vice-versa). Assim a regra não muda com o tempo, e o histórico explica quem
+  podia mexer em quê. Confirmado pelo desenvolvedor em 2026-12-13. Descartado: olhar o papel atual
+  de quem criou.
 - **Entre pessoas do mesmo papel** (ex.: dois Gerentes, duas Diretorias), uma **edita e estorna** o
   lançamento criado pela outra, mas **não o exclui**: excluir fica só com quem criou o lançamento ou
   com papel maior. Mesmo desenho da regra entre usuários do mesmo papel. Confirmado pelo
