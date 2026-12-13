@@ -25,6 +25,10 @@
   [`papeis-e-hierarquia.md`](papeis-e-hierarquia.md).
 - O papel **Gerente** é **atribuído** a uma ou mais `Empresa` específicas dentro da rede — só
   enxerga as empresas às quais foi atribuído, não a rede inteira.
+- **Gerente sem nenhuma `Empresa` atribuída entra normalmente e vê a lista de empresas vazia.**
+  Confirmado em 2026-12-13 (BE-13). O acesso à rede vem do vínculo; a falta de atribuição não
+  recusa o login nem derruba a sessão, e a Diretoria pode atribuir empresas depois, sem a pessoa
+  precisar sair e entrar de novo. Descartado: recusar o login do Gerente sem empresa atribuída.
 - A **Diretoria** enxerga **todas** as `Empresa` da sua rede automaticamente, sem precisar de
   atribuição empresa a empresa.
 - **Um usuário externo pode pertencer a mais de um `GrupoEmpresa`**, e escolhe a rede no login
@@ -40,6 +44,10 @@
   outra rede. Matriz e filial têm CNPJs diferentes e podem ser `Empresa` distintas. Descartados:
   único no sistema inteiro (a recusa vazaria que o CNPJ é cliente de outra rede) e opcional (a
   transferência de uma empresa sem CNPJ nunca seria reconhecida como interna).
+- **Toda `Empresa` tem nome, obrigatório e recusado quando vem em branco.** Confirmado em
+  2026-12-13 (BE-13). O nome pode se repetir entre empresas, na mesma rede ou em outra: quem
+  distingue uma empresa da outra é o CNPJ. Razão social e nome fantasia separados ficam para quando
+  um requisito pedir. Descartados: nome único na rede e empresa sem nome.
 - **A unicidade conta também as `Empresa` inativas.** Confirmado em 2026-09-18. O CNPJ de uma
   empresa excluída continua bloqueado na rede; quem quer o CNPJ de volta **reativa** a empresa,
   que retorna com o próprio histórico (ver [`exclusao-logica.md`](exclusao-logica.md),
@@ -65,6 +73,11 @@
 - **No MVP, essa criação é uma operação interna, sem tela**, assim como a alteração das marcações
   da rede. Confirmado em 2026-11-08. Ver [`papeis-e-hierarquia.md`](papeis-e-hierarquia.md), "Login
   e identificação".
+- **Na operação interna de criação, a empresa principal é opcional.** Confirmado em 2026-12-13
+  (BE-13). O Administrador informa nome e CNPJ da empresa principal quando a rede nasce com ela;
+  sem esses dados, a rede nasce sem empresa, e a Diretoria cadastra as empresas depois. A marcação
+  de empresa única fica para o card que a implementar. Descartado: exigir a empresa principal em
+  toda criação de rede.
 
 - **A `Empresa` pode informar o regime tributário** (MEI, Simples Nacional, Lucro Presumido ou
   Lucro Real). Confirmado em 2026-09-18. É por ele que o sistema liga as cobranças federais padrão
