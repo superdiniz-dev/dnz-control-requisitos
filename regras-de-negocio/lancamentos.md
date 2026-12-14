@@ -142,6 +142,13 @@ lançamento vigente que já foi corrigido indica que tem histórico; ao abri-lo,
 em ordem (original → estornos), com motivo, quem fez e quando. Descartados: listar também os
 substituídos, marcados; listar só os vigentes com filtro para incluir os substituídos.
 
+**A lista de lançamentos vem do mais recente para o mais antigo e carrega aos poucos, conforme o
+usuário rola.** Pode ser filtrada por período pela **data da transação**, com as datas inteiras no
+horário de Brasília; o período vai até 366 dias e, sem período, a lista mostra todos os vigentes.
+Ao abrir, a lista mostra o mês corrente; os atalhos são Este mês, Mês passado, Últimos 30 dias,
+Tudo e Personalizado. O filtro escolhido não é lembrado na próxima visita. Decisão do desenvolvedor
+em 2026-12-14, para o MVP. Fica para depois do MVP: filtrar pelo vencimento.
+
 O estorno/ajuste **não é editável** após a criação (ver "Regra" acima) e fica **fora da checagem
 de duplicidade** por ID da transação (ver [`dados-do-lancamento.md`](dados-do-lancamento.md)).
 
