@@ -112,6 +112,10 @@ exclusão de empresas. **Marcar exige exatamente uma empresa ativa**: com mais d
 recusa e as outras precisam ser excluídas antes. Assim a marcação nunca esconde empresa que ainda
 recebe lançamentos.
 
+**No MVP, a marcação ainda não existe.** Decidido pelo desenvolvedor em 2026-12-14. Até o card que a
+implementar (depois do MVP), nenhum grupo é marcado, e a Diretoria cadastra empresas livremente,
+inclusive a segunda; a regra acima passa a valer quando a marcação entrar.
+
 **Com o grupo marcado, o app esconde tudo o que é de rede.** Confirmado em 2026-09-18. Não há
 seleção de empresa (a empresa única fica implícita em lançamento, relatório e painel), nem opção de
 consolidado, nem cadastro de empresa, e a palavra "rede" não aparece: para quem usa, o app é o app
