@@ -75,6 +75,12 @@ manual, o usuário escolhe.
 Como o tipo fica gravado no lançamento, o relatório de gastos e lucros lê esse campo — não depende
 de comparar CPF/CNPJ da `Empresa` com o das partes.
 
+**No lançamento manual, a ponta da própria `Empresa` vem pré-preenchida e é editável.** Num gasto,
+o pagador já vem com o nome e o CNPJ da `Empresa` do lançamento; numa receita, o recebedor. O
+usuário pode alterar antes de salvar, e grava-se o que estiver no formulário. Confirmado pelo
+desenvolvedor em 2026-12-13. Descartados: preencher a ponta da `Empresa` sem permitir alterar;
+não pré-preencher nada.
+
 ## As duas datas de negócio
 
 O lançamento tem **data/hora da transação** (quando o dinheiro se moveu) e **data de vencimento**
@@ -180,6 +186,13 @@ Confirmada em 2026-09-18. Igual para todas as redes; cada `GrupoEmpresa` acresce
   outra), para que o relatório consolidado da rede consiga identificar esse dinheiro, que não saiu
   da rede. No consolidado, ela sai dos totais só quando as duas pontas estão na seleção — ver
   [`relatorios.md`](relatorios.md), "Transferências entre empresas da rede no consolidado".
+
+### Recorte do MVP
+
+**No MVP, o catálogo é só a lista fixa do sistema.** Categorias da rede (cadastro, renomeação e
+ocultação pela Diretoria) e a sugestão de categoria pelo histórico ficam para depois do MVP.
+Decisão do desenvolvedor em 2026-12-13, pelo foco em entregar o MVP. As regras acima continuam
+valendo para quando essas partes entrarem.
 
 ## Obrigatoriedade
 
@@ -297,6 +310,18 @@ Confirmado em 2026-09-18.
   encontra sinais claros de outra (código de barras num suposto PIX, por exemplo), segue com a
   escolha do usuário e **mostra um aviso** na tela de aprovação ("este comprovante parece ser um
   boleto"). Seguir calado foi descartado: forma errada salva só se corrige por estorno.
+
+### Limites de valor, data e texto
+
+Confirmado pelo desenvolvedor em 2026-12-13:
+
+- **Valor** maior que zero (gasto ou receita vem do tipo, não do sinal), com no máximo 2 casas
+  decimais e sem teto.
+- **Data da transação** até o dia atual, com tolerância de 1 dia para diferença de fuso; sem limite
+  para trás.
+- **Data de vencimento** livre, inclusive anterior à data da transação.
+- **Descrição** até 500 caracteres.
+- **Nome de parte** (recebedor, pagador, devedor) até 200 caracteres.
 
 ## ID da transação e duplicidade
 

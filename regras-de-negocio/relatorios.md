@@ -23,6 +23,11 @@ estorno/ajuste ou uma exclusão lógica, não a edição do lançamento original
 dados corrigidos. Confirmado em 2026-09-18 — ver [`lancamentos.md`](lancamentos.md), "Como o
 estorno/ajuste corrige".
 
+**O relatório mostra o total de gastos, o total de receitas e o resultado do período** (receitas −
+gastos, sem as transferências entre empresas da rede descontadas no consolidado), rotulado
+"Resultado do período". Não é fechamento: é uma subtração dos mesmos números calculados na hora.
+Confirmado pelo desenvolvedor em 2026-12-13. Descartado: só os dois totais.
+
 ## Registro de geração
 
 **Toda geração de relatório deixa um registro: quem gerou, quando, com quais empresas, período e
@@ -34,7 +39,9 @@ histórico dos lançamentos, que nunca se apaga e tem data em cada estorno e exc
 **Só a Diretoria consulta os registros, e vê os da rede inteira**, inclusive os relatórios gerados
 pelos Gerentes. O Gerente não vê registro nenhum, nem os próprios. O Administrador vê tudo, como em
 qualquer dado da rede (ver [`papeis-e-hierarquia.md`](papeis-e-hierarquia.md)). Confirmado em
-2026-09-18. Descartados: Gerente ver os registros das empresas atribuídas (passaria a ver o que a
+2026-09-18. O "tudo" do Administrador é o da rede em que ele está trabalhando na sessão,
+como em qualquer dado da rede; para ver os registros de outra rede, ele entra nela. Confirmado pelo
+desenvolvedor em 2026-12-13; descartado: ver os registros de todas as redes ao mesmo tempo. Descartados: Gerente ver os registros das empresas atribuídas (passaria a ver o que a
 Diretoria consultou) e Gerente ver só os próprios (histórico pessoal, que não é o propósito do
 registro).
 
@@ -48,11 +55,28 @@ Descartados: **nenhum rastro** (o sistema não saberia dizer quem consultou os n
 **registro com os totais** (vira um quase-fechamento, descartado em 2026-09-11, e guarda valor
 financeiro fora do lançamento).
 
+**Gerente sem empresa atribuída gera relatório com totais zerados e lista de empresas vazia**, e a
+geração é registrada normalmente — o mesmo comportamento da lista de empresas, que para ele vem
+vazia. Confirmado pelo desenvolvedor em 2026-12-13. Descartado: recusar a geração com aviso de que
+não há empresa atribuída.
+
 ## Qual data define o período
 
 O lançamento tem duas datas de negócio: **data/hora da transação** e **data de vencimento** (ver
 [`dados-do-lancamento.md`](dados-do-lancamento.md)). O relatório trabalha com as duas: **a data da
 transação é o padrão**, e o filtro permite gerar o mesmo relatório pela data de vencimento.
+
+**No relatório pela data de vencimento, o lançamento sem vencimento fica fora**, e o relatório
+avisa quantos ficaram de fora (ex.: "3 lançamentos sem vencimento não entram neste relatório").
+Confirmado pelo desenvolvedor em 2026-12-13. Descartado: usar a data da transação no lugar do
+vencimento.
+
+**O dia é contado no horário de Brasília (`America/Sao_Paulo`), e o período vai até 366 dias.**
+O período é de datas inteiras (início e fim inclusos), convertidas em instantes pelo horário de
+Brasília; o mesmo vale para o "mês atual" do painel e para a tolerância de 1 dia da data da
+transação. Confirmado pelo desenvolvedor em 2026-12-13, como **suposição do MVP** (moeda e operação
+só no Brasil), até o fuso da rede existir. Descartados: fuso do aparelho de cada usuário; período
+sem limite.
 Confirmado em 2026-09-17.
 
 Na prática, é o relatório em regime de caixa por padrão, com a visão por competência a um filtro de
@@ -113,6 +137,10 @@ em 2026-09-11 — responde a decisão pendente #11 do hub.
 
 Isso significa que a seção de "tokens de compartilhamento" cogitada em `regras/seguranca.md` não
 se aplica — não há necessidade de token de acesso público a relatório.
+
+**A exportação entra no MVP, começando por PDF e XLS; o SVG vem depois.** Decisão do
+desenvolvedor em 2026-12-13. Até a exportação existir, todo registro de geração fica como "não
+exportado".
 
 ## Em aberto — a aprofundar depois
 
