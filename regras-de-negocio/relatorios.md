@@ -70,6 +70,9 @@ transação é o padrão**, e o filtro permite gerar o mesmo relatório pela dat
 avisa quantos ficaram de fora (ex.: "3 lançamentos sem vencimento não entram neste relatório").
 Confirmado pelo desenvolvedor em 2026-12-13. Descartado: usar a data da transação no lugar do
 vencimento.
+O aviso conta só os lançamentos sem vencimento cuja data da transação cai dentro do período
+escolhido, nas empresas do relatório. Decidido pelo desenvolvedor em 2026-12-14. Descartado: contar
+os sem vencimento de qualquer data (o número não mudaria com o período e cresceria com o tempo).
 
 **O dia é contado no horário de Brasília (`America/Sao_Paulo`), e o período vai até 366 dias.**
 O período é de datas inteiras (início e fim inclusos), convertidas em instantes pelo horário de
