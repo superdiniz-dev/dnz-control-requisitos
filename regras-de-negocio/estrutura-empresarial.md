@@ -55,6 +55,10 @@
   reativar, oferece a reativação ali mesmo. Descartado: liberar o CNPJ da excluída (o histórico
   ficaria dividido entre duas empresas com o mesmo CNPJ, e a transferência interna poderia casar
   com a empresa errada).
+- **O CNPJ não se corrige depois de criado, no MVP.** Decidido pelo desenvolvedor em 2026-12-14.
+  Como o CNPJ é o que casa as transferências internas, corrigi-lo mudaria o casamento de lançamentos
+  já registrados. Se foi cadastrado errado, a empresa é excluída e cadastrada de novo com o CNPJ
+  certo. A correção com regra própria fica para depois do MVP. Só o nome da empresa é editável.
 
 ## Cadastro / provisionamento
 
@@ -66,7 +70,8 @@
   outras Diretorias e Gerentes** dentro do mesmo `GrupoEmpresa`.
 - **A Diretoria cadastra as `Empresa` da rede, desde a primeira.** Confirmado em 2026-09-18. O
   Administrador cria o `GrupoEmpresa` e a primeira Diretoria; as empresas vêm depois, pela
-  Diretoria. O Gerente não cadastra empresa.
+  Diretoria. O Gerente não cadastra empresa. O Administrador também cadastra, edita, exclui e
+  reativa empresas e atribui Gerentes, pela hierarquia (decidido pelo desenvolvedor em 2026-12-14).
 - **Exceção: rede de empresa única.** Quando o `GrupoEmpresa` é de uma empresa só (o caso base,
   abaixo), **a empresa principal já vem cadastrada pelo Administrador**, junto com o grupo e a
   primeira Diretoria. Confirmado em 2026-09-18.
@@ -106,6 +111,10 @@ demais. Voltar a marcar também é só com o Administrador; nada muda a marcaç�
 exclusão de empresas. **Marcar exige exatamente uma empresa ativa**: com mais de uma, o sistema
 recusa e as outras precisam ser excluídas antes. Assim a marcação nunca esconde empresa que ainda
 recebe lançamentos.
+
+**No MVP, a marcação ainda não existe.** Decidido pelo desenvolvedor em 2026-12-14. Até o card que a
+implementar (depois do MVP), nenhum grupo é marcado, e a Diretoria cadastra empresas livremente,
+inclusive a segunda; a regra acima passa a valer quando a marcação entrar.
 
 **Com o grupo marcado, o app esconde tudo o que é de rede.** Confirmado em 2026-09-18. Não há
 seleção de empresa (a empresa única fica implícita em lançamento, relatório e painel), nem opção de
