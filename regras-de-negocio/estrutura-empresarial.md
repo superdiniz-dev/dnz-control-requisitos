@@ -55,6 +55,10 @@
   reativar, oferece a reativação ali mesmo. Descartado: liberar o CNPJ da excluída (o histórico
   ficaria dividido entre duas empresas com o mesmo CNPJ, e a transferência interna poderia casar
   com a empresa errada).
+- **O CNPJ não se corrige depois de criado, no MVP.** Decidido pelo desenvolvedor em 2026-12-14.
+  Como o CNPJ é o que casa as transferências internas, corrigi-lo mudaria o casamento de lançamentos
+  já registrados. Se foi cadastrado errado, a empresa é excluída e cadastrada de novo com o CNPJ
+  certo. A correção com regra própria fica para depois do MVP. Só o nome da empresa é editável.
 
 ## Cadastro / provisionamento
 
@@ -66,7 +70,8 @@
   outras Diretorias e Gerentes** dentro do mesmo `GrupoEmpresa`.
 - **A Diretoria cadastra as `Empresa` da rede, desde a primeira.** Confirmado em 2026-09-18. O
   Administrador cria o `GrupoEmpresa` e a primeira Diretoria; as empresas vêm depois, pela
-  Diretoria. O Gerente não cadastra empresa.
+  Diretoria. O Gerente não cadastra empresa. O Administrador também cadastra, edita, exclui e
+  reativa empresas e atribui Gerentes, pela hierarquia (decidido pelo desenvolvedor em 2026-12-14).
 - **Exceção: rede de empresa única.** Quando o `GrupoEmpresa` é de uma empresa só (o caso base,
   abaixo), **a empresa principal já vem cadastrada pelo Administrador**, junto com o grupo e a
   primeira Diretoria. Confirmado em 2026-09-18.
