@@ -171,6 +171,16 @@ empresa única. Hoje só existe português do Brasil, então na prática nada mu
 segundo idioma. Descartados: idioma pelo aparelho ou navegador de cada usuário; preferência salva
 por usuário; e a Diretoria também poder trocar o idioma.
 
+## Aparência (tema claro e escuro)
+
+Confirmado pelo desenvolvedor em 2026-12-13:
+
+- **O app tem tema claro e escuro, já no MVP.** Por padrão, segue o tema do dispositivo.
+- **O usuário pode trocar o tema no perfil:** lá há um botão "Alterar tema", que abre uma janela
+  com as opções **Claro**, **Escuro** e **Do sistema**.
+- **A escolha fica guardada no aparelho**, e vale também na tela de login, inclusive depois de
+  sair. A tela de login não tem seletor de tema.
+
 ## Relação com multi-tenancy
 
 Isso é o desenho concreto da decisão de multi-tenancy que estava em aberto no hub
