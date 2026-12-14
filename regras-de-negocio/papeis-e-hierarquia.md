@@ -151,7 +151,8 @@ existe tela nem endpoint para isso no MVP. Confirmado em 2026-11-06.
 
 **A tela de login tem botão de mostrar/ocultar a senha.** A senha começa oculta; o botão alterna
 entre oculta e visível sem apagar o que foi digitado. Pedido pelo desenvolvedor em 2026-12-12,
-registrado em 2026-12-13.
+registrado em 2026-12-13. O botão é só um ícone de olho dentro do campo de senha, sem texto visível
+(decisão do desenvolvedor em 2026-12-14, ao ver a tela).
 
 ## Em aberto — a aprofundar depois
 
