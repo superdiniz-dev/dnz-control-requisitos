@@ -32,6 +32,9 @@ relacionada, mas não é a mesma coisa: retenção é *por quanto tempo* guardar
   inativos das empresas a que está atribuído, e perde tudo de uma empresa, ativos e inativos, ao
   perder a atribuição). Confirmado em 2026-09-18 — abrir mais visibilidade seria furo na regra
   inegociável 1 do hub.
+- **No MVP, os lançamentos de uma empresa excluída ficam fora do relatório**, inclusive nos períodos
+  em que ela existia. Decidido pelo desenvolvedor em 2026-12-14. O filtro de inativos acima fica para
+  depois do MVP; até lá, quem precisa do relatório completo de um período reativa a empresa.
 - **Rede excluída fica inacessível para todos, inclusive para o Administrador.** Confirmado em
   2026-11-13. Os vínculos dela deixam de aparecer para a pessoa, inclusive na escolha de rede, e a rede
   só volta pela reativação, que é operação interna. Ver
