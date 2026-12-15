@@ -39,6 +39,11 @@
   em 2026-09-18: **só a Diretoria cadastra categoria da rede**, porque o catálogo é dado do
   `GrupoEmpresa`, fora do escopo do Gerente — ver
   [`dados-do-lancamento.md`](dados-do-lancamento.md), "Categoria".
+- **No MVP, o Administrador usa o app com a mesma interface da Diretoria** — mesmas telas e menus,
+  com o escopo de dado da rede escolhida no login; não há tela exclusiva do Administrador no app (as
+  operações internas seguem pelo comando de provisionamento). Confirmado pelo desenvolvedor em
+  2026-12-14 (P-03 do protótipo do APP-09). Descartado: telas ou menus exclusivos do Administrador
+  no MVP.
 
 ## Login e identificação
 
