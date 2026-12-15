@@ -145,6 +145,16 @@ se aplica — não há necessidade de token de acesso público a relatório.
 desenvolvedor em 2026-12-13. Até a exportação existir, todo registro de geração fica como "não
 exportado".
 
+**A exportação refaz o relatório com os mesmos parâmetros da geração** (período, empresas e
+filtros gravados no registro), calculado sobre os lançamentos vigentes no momento da exportação.
+Se algum lançamento mudou depois da geração, os números do arquivo podem diferir do que foi visto
+na tela. Decisão do desenvolvedor em 2026-12-14. Descartado: guardar o resultado da geração para
+exportar exatamente o que foi visto.
+
+**Só quem gerou o relatório pode exportá-lo.** Decisão do desenvolvedor em 2026-12-14. A planilha
+sai no formato atual do Excel (`.xlsx`), no lugar do `.xls` antigo. O arquivo exportado não fica
+guardado no sistema: é entregue na hora a quem pediu.
+
 ## Em aberto — a aprofundar depois
 
 Nada em aberto por ora.
