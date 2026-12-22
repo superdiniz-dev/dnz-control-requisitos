@@ -63,6 +63,9 @@
   todos, que os lançamentos dela saem dos relatórios e que, para trazer tudo de volta, é preciso
   cadastrar de novo o mesmo CNPJ. Confirmado pelo desenvolvedor em 2026-12-22. Descartado: deixar a
   exclusão de empresa fora do app no MVP (CNPJ cadastrado errado ficaria sem correção pelo app).
+- **Excluir a empresa descarta o que foi alterado nela e não foi salvo,** sem outro aviso além da
+  confirmação. Quem desiste de excluir encontra o que digitou. Confirmado pelo desenvolvedor em
+  2026-12-22. Descartado: avisar das alterações antes da confirmação.
 
 ## Cadastro / provisionamento
 

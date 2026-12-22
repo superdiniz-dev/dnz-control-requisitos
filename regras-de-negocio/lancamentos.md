@@ -164,6 +164,15 @@ Ao abrir, a lista mostra o mês corrente; os atalhos são Este mês, Mês passad
 Tudo e Personalizado. O filtro escolhido não é lembrado na próxima visita. Decisão do desenvolvedor
 em 2026-12-14, para o MVP. Fica para depois do MVP: filtrar pelo vencimento.
 
+**Os totais da lista somam todos os lançamentos vigentes do filtro escolhido.** Em "Tudo", ou com uma
+data só, não há limite de 366 dias: o número sempre corresponde à lista. Confirmado pelo desenvolvedor
+em 2026-12-22. Descartado: esconder os totais nesses casos.
+
+**Ver os totais da lista não registra quem consultou.** O registro continua só para o relatório gerado
+de propósito e para a exportação (ver [`relatorios.md`](relatorios.md), "Registro de geração").
+Confirmado pelo desenvolvedor em 2026-12-22. Descartado: registrar cada consulta, como na geração de
+relatório.
+
 O estorno/ajuste **não é editável** após a criação (ver "Regra" acima) e fica **fora da checagem
 de duplicidade** por ID da transação (ver [`dados-do-lancamento.md`](dados-do-lancamento.md)).
 

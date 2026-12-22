@@ -75,6 +75,13 @@ em todas as redes de uma vez, é só do Administrador. A reativação segue a si
 [`exclusao-logica.md`](exclusao-logica.md): quem excluiu o vínculo pode reativá-lo. Descartado:
 excluir numa rede derrubar o login inteiro (a Diretoria de uma rede tiraria o acesso a outra).
 
+**Trocar a senha encerra as outras sessões da pessoa,** em todas as redes; a sessão em que ela trocou
+continua. Confirmado pelo desenvolvedor em 2026-12-22 (BE-08). Descartado: manter os outros aparelhos
+conectados (quem troca por desconfiar de alguém espera que esse alguém saia).
+
+**A senha nova não pode ser igual à atual.** Confirmado pelo desenvolvedor em 2026-12-22 (BE-08).
+Descartado: aceitar a mesma senha (a pessoa acharia que trocou sem ter trocado).
+
 **Sair encerra a sessão no aparelho mesmo sem internet.** Confirmado em 2026-12-12 (APP-03). Se
 não for possível avisar o servidor, a sessão some do aparelho do mesmo jeito; falha passageira de
 conexão durante o uso não derruba a sessão.
