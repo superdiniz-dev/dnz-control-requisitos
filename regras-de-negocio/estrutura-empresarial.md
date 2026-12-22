@@ -59,6 +59,10 @@
   Como o CNPJ é o que casa as transferências internas, corrigi-lo mudaria o casamento de lançamentos
   já registrados. Se foi cadastrado errado, a empresa é excluída e cadastrada de novo com o CNPJ
   certo. A correção com regra própria fica para depois do MVP. Só o nome da empresa é editável.
+- **Excluir empresa exige confirmação.** Antes de excluir, o app avisa que a empresa sai do app para
+  todos, que os lançamentos dela saem dos relatórios e que, para trazer tudo de volta, é preciso
+  cadastrar de novo o mesmo CNPJ. Confirmado pelo desenvolvedor em 2026-12-22. Descartado: deixar a
+  exclusão de empresa fora do app no MVP (CNPJ cadastrado errado ficaria sem correção pelo app).
 
 ## Cadastro / provisionamento
 

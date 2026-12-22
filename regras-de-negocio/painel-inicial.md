@@ -20,9 +20,23 @@ numa ferramenta de BI. No caso base, com uma empresa só, o painel é o da empre
 à vista (ver [`estrutura-empresarial.md`](estrutura-empresarial.md), "Caso base"). Descartados:
 uma empresa por vez e painel diferente por papel.
 
+**Com o painel no ar, a escolha de empresa deixa de aparecer ao entrar.** Decidido pelo
+desenvolvedor em 2026-12-22. Quem tem duas ou mais empresas entra direto no painel, com todas as do
+seu escopo, e só escolhe uma ao abrir Lançamentos ou ao adicionar um lançamento sem ter uma empresa
+atual. Até o painel existir, a escolha aparece ao entrar. Com uma empresa só, ela nunca aparece.
+
+### Recorte do MVP
+
+**No MVP, o painel é reduzido e entra por último:** resultado do mês, maiores gastos e últimos
+lançamentos. Os filtros, o clique no gráfico como filtro e a central de notificações ficam para depois
+do MVP. As regras deste arquivo continuam valendo para quando essas partes entrarem. Decisão do
+desenvolvedor em 2026-12-22. Falta decidir se o período já pode ser trocado na primeira versão e para
+onde vai o "ver todos" com várias empresas.
+
 ### Filtros
 
-Confirmado em 2026-09-18. No MVP, o painel filtra por:
+Confirmado em 2026-09-18; adiado para depois do MVP em 2026-12-22 (ver "Recorte do MVP"). O painel
+filtra por:
 
 - **Empresa** — uma, várias ou todas as do escopo de quem vê.
 - **Período** — pela data da transação (padrão) ou pela de vencimento, como no relatório (ver

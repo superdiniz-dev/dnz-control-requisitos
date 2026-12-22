@@ -124,7 +124,8 @@ outra rede. Descartados: vincular direto quem já tem usuário (a diferença ent
 "pendente" revelaria a outra rede, e a pessoa constaria numa rede sem ter concordado) e recusar o
 e-mail já existente (revela o usuário e impede a mesma pessoa em mais de uma rede).
 
-**No MVP, o convite é entregue por código, sem e-mail.** Confirmado em 2026-12-21. Quem cadastra
+**No MVP, o convite é entregue por código, sem e-mail.** Confirmado em 2026-12-21; **revisto em
+2026-12-22** quanto ao e-mail (ver o parágrafo seguinte). Quem cadastra
 informa nome, e-mail e papel, e o app mostra um código de convite para ela repassar à pessoa pelo
 meio que preferir (por exemplo, WhatsApp). A pessoa abre o app, informa que tem um convite, digita o
 código e define a senha (ou, se já tem usuário, aceita com a senha atual). As demais regras do
@@ -133,6 +134,11 @@ da mesma forma para quem é novo e para quem já tem usuário. O envio por e-mai
 no mesmo fluxo, quando o provedor de e-mail for escolhido. Descartados para o MVP: escolher agora o
 provedor de e-mail (atrasa o MVP com contrato, conta e domínio) e a Diretoria definir a senha
 inicial (contraria o convite e expõe a senha a quem cadastrou).
+
+**O convite tem dois caminhos: e-mail e código.** Decidido pelo desenvolvedor em 2026-12-22. O convite
+passa a poder ser enviado por e-mail, pela MillionSend, e a entrega por código, já planejada, é
+mantida para a ausência do e-mail. Os dois caminhos coexistem, e as demais regras do convite não
+mudam. Isto revê, na decisão de 2026-12-21, o "sem e-mail" e o adiamento da escolha do provedor.
 
 **Nome e e-mail são da pessoa: só ela e o Administrador alteram.** Confirmado em 2026-11-08. A regra
 é igual para todos, tenha a pessoa uma rede ou várias, para nunca revelar que ela participa de outra
@@ -171,6 +177,8 @@ registrado em 2026-12-13.
 ## Em aberto — a aprofundar depois
 
 - Se e quando surgem outros papéis, dentro de cada categoria.
+- **Convite por e-mail (2026-12-22):** o que conta como "ausência do e-mail" e se o envio por e-mail
+  entra no MVP ou logo depois. Perguntas P1 e P2 da spec do `BE-21`, no `superdiniz-hub`.
 
 ## Impacto (a confirmar quando o modelo fechar)
 

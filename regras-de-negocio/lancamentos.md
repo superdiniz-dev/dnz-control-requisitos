@@ -112,6 +112,11 @@ estorno passa a existir quando o prazo de edição acaba, de modo que a cada mom
 caminho de correção. Confirmado pelo desenvolvedor em 2026-12-13. Descartado: permitir editar ou
 estornar à escolha dentro das 24 horas.
 
+**Se o prazo acabar com a edição aberta, o que foi digitado segue para o estorno.** A pessoa só
+escreve o motivo e salva. É a única exceção ao estorno que nasce com os dados do lançamento atual.
+Confirmado pelo desenvolvedor em 2026-12-22. Descartado: abrir o estorno com os dados originais e
+fazer a pessoa digitar a correção de novo.
+
 ### Como o estorno/ajuste corrige
 
 **Anula e substitui.** Confirmado em 2026-09-18.
@@ -141,6 +146,16 @@ original, que acumularia vários estornos e exigiria regra para saber qual vale.
 lançamento vigente que já foi corrigido indica que tem histórico; ao abri-lo, o usuário vê a cadeia
 em ordem (original → estornos), com motivo, quem fez e quando. Descartados: listar também os
 substituídos, marcados; listar só os vigentes com filtro para incluir os substituídos.
+
+**O histórico mostra um resumo de cada versão:** valor, motivo, quem fez e quando, mais a categoria e
+a data do pagamento quando tiverem mudado. Os dados completos aparecem só na versão que vale. Na
+tela, a que vale vem primeiro e o original, por último. Confirmado pelo desenvolvedor em 2026-12-22;
+substitui, só na apresentação, a ordem "original → estornos". Descartado: abrir os dados completos de
+cada versão antiga.
+
+**Depois de editar ou estornar, a pessoa continua no lançamento já corrigido,** com a confirmação na
+tela. Ao voltar, a lista está atualizada, do início e no mesmo período. Depois de excluir, vai direto
+para a lista. Confirmado pelo desenvolvedor em 2026-12-22. Descartado: voltar sempre para a lista.
 
 **A lista de lançamentos vem do mais recente para o mais antigo e carrega aos poucos, conforme o
 usuário rola.** Pode ser filtrada por período pela **data da transação**, com as datas inteiras no
