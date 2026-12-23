@@ -75,6 +75,11 @@ em todas as redes de uma vez, é só do Administrador. A reativação segue a si
 [`exclusao-logica.md`](exclusao-logica.md): quem excluiu o vínculo pode reativá-lo. Descartado:
 excluir numa rede derrubar o login inteiro (a Diretoria de uma rede tiraria o acesso a outra).
 
+**Errar a senha cinco vezes seguidas no login bloqueia a entrada da pessoa por 15 minutos.** Aprovado
+pelo desenvolvedor em 2026-12-05, na spec do BE-05 (critério C3). Durante o bloqueio, nem a senha
+certa entra, e a mensagem é a mesma de senha errada. Entrar com a senha certa antes do quinto erro
+recomeça a contagem.
+
 **Trocar a senha encerra as outras sessões da pessoa,** em todas as redes; a sessão em que ela trocou
 continua. Confirmado pelo desenvolvedor em 2026-12-22 (BE-08). Descartado: manter os outros aparelhos
 conectados (quem troca por desconfiar de alguém espera que esse alguém saia).
