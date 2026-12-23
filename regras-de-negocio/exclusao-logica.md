@@ -11,6 +11,11 @@ no contexto de exclusão de usuário (papel), mas nasce com vocação de valer p
 avança; para o `GrupoEmpresa`, confirmado em 2026-11-13). Mecanismo concreto: o campo **Status**
 (ativo/inativo) da [entidade base](entidade-base.md), que toda entidade do sistema herda.
 
+> **Exceção (2026-12-23): comprovante enviado e nunca confirmado.** O arquivo e os dados lidos dele
+> são apagados de vez depois de 24 horas. Ainda não são lançamento nem histórico financeiro. O
+> comprovante de lançamento salvo nunca entra nesta exceção. Confirmado pelo desenvolvedor. Ver
+> [`lancamentos.md`](lancamentos.md), "Comprovante enviado e ainda não confirmado".
+
 > **Nota (2026-11-12, `BE-02`):** as tabelas técnicas do login — claims, logins externos e
 > tokens do login — não são "registro" no sentido desta regra. Elas não guardam histórico
 > financeiro, autoria nem dado de negócio: são detalhe interno do mecanismo de login, e o próprio

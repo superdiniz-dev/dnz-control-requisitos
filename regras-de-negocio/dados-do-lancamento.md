@@ -15,6 +15,12 @@ O lançamento manual preenche os mesmos dados por formulário, sem o comprovante
 de obrigatoriedade e a mesma regra de duplicidade. O estorno/ajuste também carrega todos os
 blocos — ver [`lancamentos.md`](lancamentos.md), "Como o estorno/ajuste corrige".
 
+### Arquivos aceitos
+
+**Só PDF, JPEG e PNG, com até 10 MB e até 10 páginas.** PDF com senha é recusado, com aviso. O que
+não entra pode ser lançado à mão. Confirmado pelo desenvolvedor em 2026-12-23, como ponto de partida:
+os números podem mudar. Descartado por ora: aceitar outros formatos.
+
 ## Blocos de dados
 
 Quatro blocos. **Devedor é o único bloco opcional inteiro.** A obrigatoriedade dos demais campos
@@ -421,6 +427,10 @@ condicional que mudaria o número de campos obrigatórios de um boleto para outr
 resultado.
 
 ### Comprovante em lote
+
+**Fica para depois do MVP.** Decidido pelo desenvolvedor em 2026-12-23. No MVP, cada comprovante tem um
+pagamento só, e a opção de lote não aparece; quem tiver um arquivo com vários pagamentos lança um por
+um, à mão. As regras abaixo continuam valendo para quando o lote entrar.
 
 **Um comprovante pode gerar vários lançamentos**, no caso do comprovante com vários pagamentos
 (o pagamento em lote do internet banking empresarial, por exemplo). Confirmado em 2026-09-18.

@@ -78,7 +78,8 @@ abaixo; não repetir a versão anterior. -->
    para o usuário corrigir qualquer valor que tenha ficado errado antes de confirmar, e é onde ele
    **completa os campos obrigatórios que o comprovante não trouxe**.
 6. **A confirmação só é liberada com todos os obrigatórios preenchidos** — o sistema não salva
-   lançamento incompleto nem guarda rascunho pendente de revisão. **Na confirmação, a duplicidade
+   lançamento incompleto. O que foi enviado e ainda não confirmado fica guardado só por até 24
+   horas — ver "Comprovante enviado e ainda não confirmado" abaixo. **Na confirmação, a duplicidade
    é checada de novo**, com o ID como está naquele momento (completado ou corrigido à mão). No lote,
    a confirmação é conjunta e salva tudo ou nada.
 7. Só depois da aprovação (com ou sem edição) o lançamento é de fato salvo — e a partir daí passa
@@ -210,6 +211,22 @@ item (original e estornos) pertence ao mesmo `LoteLancamentos`, e excluir o lote
 estorno continuaria vigente, o arquivo ficaria liberado, e reenviar o PDF traria o item de volta:
 o mesmo pagamento contado duas vezes. Ver [`dados-do-lancamento.md`](dados-do-lancamento.md),
 "Comprovante em lote".
+
+## Comprovante enviado e ainda não confirmado
+
+**O arquivo enviado e os dados lidos dele ficam guardados por até 24 horas, à espera da
+confirmação.** Passado esse prazo sem confirmação, são **apagados de vez**. Confirmado pelo
+desenvolvedor em 2026-12-23. Substitui a regra anterior de não guardar nada pendente.
+
+- **Não é lançamento:** não aparece na lista nem no relatório e não impede novo envio do mesmo
+  arquivo.
+- **Quem abandona o envio manda o arquivo de novo.** O que foi apagado não se recupera.
+- **Nunca vale para o comprovante de lançamento salvo**, mesmo que o lançamento seja excluído depois:
+  esse segue a regra abaixo.
+
+Por quê: a leitura leva um tempo, e uma queda de internet não pode perder o envio; já o envio
+abandonado pode ter dados de outras pessoas, que não devem ficar guardados sem motivo. Descartados:
+não guardar nada (a pessoa esperaria com a tela aberta) e guardar para sempre.
 
 ## Comprovante (o arquivo)
 
