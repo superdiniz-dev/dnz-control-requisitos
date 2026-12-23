@@ -125,6 +125,8 @@ fazer a pessoa digitar a correção de novo.
   [`dados-do-lancamento.md`](dados-do-lancamento.md)); o usuário corrige o que estava errado —
   valor, categoria, tipo, partes, qualquer campo.
 - **Motivo é obrigatório.**
+- **O estorno só com o motivo, sem mudar nenhum dado, é permitido no MVP.** Decidido pelo
+  desenvolvedor em 2026-12-22, só para o MVP. Descartado por ora: recusar o estorno sem mudança.
 - O original **continua intacto**, mas fica marcado como **substituído** e **sai do relatório**.
   Quem entra no relatório é o estorno/ajuste.
 - O histórico fica completo: original, estorno/ajuste, motivo, quem fez e quando — coerente com a
@@ -183,6 +185,10 @@ Motivo: excluir só o original liberaria o ID da transação enquanto o estorno 
 ID) seguiria vigente — reenviar o comprovante contaria o pagamento duas vezes. Descartado: excluir
 o último elo "desfazendo" o estorno — desnecessário, porque estorno errado já se corrige com outro
 estorno, com motivo registrado.
+
+**No MVP, a exclusão vale mesmo que outra pessoa tenha acabado de corrigir o lançamento,** sem avisar
+quem exclui. Decidido pelo desenvolvedor em 2026-12-22, só para o MVP; depois, o sistema passa a
+conferir isso. Descartado por ora: recusar e pedir nova conferência.
 
 **A exclusão de lançamento entra no MVP.** Decisão do desenvolvedor em 2026-12-13: sem ela, um
 lançamento manual criado por engano, passado o prazo de edição, não teria como sair do relatório.

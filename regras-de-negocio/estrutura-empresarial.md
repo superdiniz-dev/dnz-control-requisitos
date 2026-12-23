@@ -29,6 +29,9 @@
   Confirmado em 2026-12-13 (BE-13). O acesso à rede vem do vínculo; a falta de atribuição não
   recusa o login nem derruba a sessão, e a Diretoria pode atribuir empresas depois, sem a pessoa
   precisar sair e entrar de novo. Descartado: recusar o login do Gerente sem empresa atribuída.
+- **Gerente que já tem empresa e ganha outra vê a nova ao abrir Empresas,** sem sair e entrar de
+  novo. Confirmado pelo desenvolvedor em 2026-12-22. Descartado: a empresa nova só aparecer no
+  próximo login.
 - A **Diretoria** enxerga **todas** as `Empresa` da sua rede automaticamente, sem precisar de
   atribuição empresa a empresa.
 - **Um usuário externo pode pertencer a mais de um `GrupoEmpresa`**, e escolhe a rede no login
