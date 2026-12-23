@@ -14,6 +14,10 @@ exclusão lógica é **como** remover (nunca fisicamente) quando algo é removid
 retenção definido, a exclusão lógica segue sendo a única forma de remoção — não há expurgo
 automático por tempo.
 
+**Exceção: comprovante enviado e nunca confirmado**, que tem prazo e é apagado de vez. Confirmado pelo
+desenvolvedor em 2026-12-23. Ver [`lancamentos.md`](lancamentos.md), "Comprovante enviado e ainda não
+confirmado".
+
 ## Plano futuro — expurgo físico de inativos
 
 Levantado pelo desenvolvedor em 2026-09-18, **fora do MVP**: uma rotina agendada que **apaga
