@@ -21,6 +21,15 @@ blocos — ver [`lancamentos.md`](lancamentos.md), "Como o estorno/ajuste corrig
 não entra pode ser lançado à mão. Confirmado pelo desenvolvedor em 2026-12-23, como ponto de partida:
 os números podem mudar. Descartado por ora: aceitar outros formatos.
 
+Detalhes confirmados pelo desenvolvedor em 2026-12-23:
+
+- **"PDF com senha" é o que pede senha para abrir.** O PDF que abre sem senha, mas bloqueia impressão ou
+  cópia, é aceito.
+- **Foto acima de 10 MB é reduzida antes do envio, e só a reduzida é guardada.** O original não fica no
+  sistema.
+- **Foto acima de 64 megapixels é recusada,** com aviso para usar a resolução normal.
+- **"Fotografar" não aparece em computador,** mesmo com webcam. Ali, a pessoa escolhe um arquivo.
+
 ## Blocos de dados
 
 Quatro blocos. **Devedor é o único bloco opcional inteiro.** A obrigatoriedade dos demais campos
@@ -279,6 +288,10 @@ Esse limiar **substitui o antigo "~50% de aproveitamento"** citado em
 [`lancamentos.md`](lancamentos.md): a conta é sobre os campos obrigatórios, não sobre o
 aproveitamento geral do comprovante.
 
+**Se o comprovante mostra só a data, sem a hora, a data conta como lida.** A pessoa completa a hora na
+tela de aprovação. Confirmado pelo
+desenvolvedor em 2026-12-23.
+
 ### Forma de pagamento escolhida antes da análise
 
 Confirmado em 2026-09-18. Como a forma de pagamento define o conjunto sobre o qual o limiar de 75%
@@ -301,6 +314,14 @@ passaria como dinheiro. Um comprovante que passa no conjunto do boleto quase cer
 Descartados: cair em erro sempre que a forma não for lida (rígido demais), contar pelo conjunto
 mais exigente (equivale a erro para quase todo PIX) e abrir a tela de aprovação com a forma em
 branco (repetitivo para quem já respondeu "não sei").
+
+### Comprovante de forma não aceita
+
+**Comprovante de TED, cartão ou outra forma fora do MVP é recusado, com aviso.** Vale para qualquer
+forma que a pessoa tenha escolhido, inclusive "não sei". **Nessa recusa, o sistema não oferece "Lançar à
+mão":** o lançamento manual também só aceita PIX, boleto e dinheiro, e o pagamento seria gravado com a
+forma errada. Confirmado pelo
+desenvolvedor em 2026-12-23.
 
 ### Troca de forma de pagamento na tela de aprovação
 
@@ -359,6 +380,12 @@ registrado de novo. Coerente com o relatório, que já só considera lançamento
 excluído não está registrado. Bloquear pelo excluído foi descartado: um lançamento excluído por
 engano deixaria aquele pagamento fora do relatório para sempre.
 
+**Pagamento corrigido por estorno continua bloqueando; só a exclusão libera.** O estorno vigente
+representa o pagamento, então o ID dele e o comprovante que originou a cadeia não podem ser lançados de
+novo, nem por comprovante nem à mão. A recusa mostra o lançamento já corrigido. Confirmado pelo
+desenvolvedor em 2026-12-23. Descartado: liberar depois do estorno, porque o relatório somaria o mesmo
+pagamento duas vezes.
+
 **Lançamento excluído não se reativa.** Confirmado em 2026-09-18. Primeiro decidiu-se que a
 reativação não poderia furar a duplicidade; em seguida, que dado financeiro **não se reativa em
 caso nenhum** ([`exclusao-logica.md`](exclusao-logica.md), "Reativação"). Excluído por engano,
@@ -395,7 +422,9 @@ ignorado.
 - **Na edição** (dentro das 24 horas após a criação): trocar o ID por um que já existe na `Empresa` é
   recusado, pela mesma checagem da confirmação.
 
-**Estorno/ajuste fica fora da checagem de ID.** Confirmado em 2026-09-18. Ele não é um pagamento
+**Estorno/ajuste fica fora da checagem de ID:** ele nunca é recusado por ID repetido, mas, enquanto
+vigente, bloqueia um lançamento novo com o mesmo ID (ver acima). Confirmado em 2026-09-18, com o
+bloqueio confirmado em 2026-12-23. Ele não é um pagamento
 novo, é a correção de um existente, e se identifica pelo vínculo com o lançamento original. Como
 excluir qualquer elo exclui a cadeia inteira, o estorno nunca sobrevive ao original — ver
 [`lancamentos.md`](lancamentos.md).
@@ -516,7 +545,8 @@ não notar a exceção é o mesmo, já aceito, da aprovação conjunta.
 
 Um lançamento é recusado quando, na mesma `Empresa`, já existe lançamento **vigente** com o
 **mesmo ID da transação** ou originado do **mesmo arquivo** de comprovante. Vale para comprovante e
-para manual (criação e edição); não vale para estorno/ajuste. A checagem ocorre após a leitura do
+para manual (criação e edição); o estorno/ajuste não é recusado, mas, enquanto vigente, bloqueia como
+qualquer lançamento, e o arquivo que originou a cadeia também. A checagem ocorre após a leitura do
 comprovante e de novo na confirmação. Lançamento excluído não bloqueia e não é reativável.
 
 Excluir um lançamento exclui a **cadeia inteira** (original e estornos), para o estorno — que está

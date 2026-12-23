@@ -133,6 +133,9 @@ fazer a pessoa digitar a correção de novo.
 - O histórico fica completo: original, estorno/ajuste, motivo, quem fez e quando — coerente com a
   regra inegociável 4 do hub (não se apaga nem se reescreve).
 - Não conflita com a duplicidade: o estorno/ajuste já está fora da checagem de ID da transação.
+- **O pagamento corrigido continua bloqueando** o mesmo ID e o mesmo comprovante; só a exclusão libera.
+  Confirmado pelo desenvolvedor em 2026-12-23. Ver [`dados-do-lancamento.md`](dados-do-lancamento.md),
+  "ID da transação e duplicidade".
 
 Descartados: **ajuste pela diferença** (só corrige valor, não categoria, tipo ou partes) e **só
 anular e relançar como manual** (o relançamento teria o mesmo ID do original, ainda vigente, e seria
@@ -220,13 +223,25 @@ desenvolvedor em 2026-12-23. Substitui a regra anterior de não guardar nada pen
 
 - **Não é lançamento:** não aparece na lista nem no relatório e não impede novo envio do mesmo
   arquivo.
-- **Quem abandona o envio manda o arquivo de novo.** O que foi apagado não se recupera.
+- **Só quem enviou vê e confirma.** Nem um papel maior vê o que ainda não foi confirmado. Depois de
+  confirmado, vale a regra dos lançamentos. Confirmado pelo desenvolvedor em 2026-12-23.
+- **Quem abandona o envio manda o arquivo de novo.** O que foi apagado não se recupera. Vale também para
+  quem sai da tela sem salvar antes das 24 horas: no MVP, não há lista de envios pendentes. Confirmado
+  pelo desenvolvedor em 2026-12-23.
 - **Nunca vale para o comprovante de lançamento salvo**, mesmo que o lançamento seja excluído depois:
   esse segue a regra abaixo.
 
 Por quê: a leitura leva um tempo, e uma queda de internet não pode perder o envio; já o envio
 abandonado pode ter dados de outras pessoas, que não devem ficar guardados sem motivo. Descartados:
 não guardar nada (a pessoa esperaria com a tela aberta) e guardar para sempre.
+
+**Ao salvar, a cópia dos dados lidos é apagada.** Ficam o arquivo e o lançamento, com o que a pessoa
+aprovou. Assim se guardam menos dados de terceiros. Custo aceito: num lançamento errado, não dá para
+saber se o erro veio da leitura ou da pessoa, só comparar com o arquivo. Confirmado pelo
+desenvolvedor em 2026-12-23.
+
+**Na aprovação de um PDF, há só o botão "Abrir PDF",** sem mostrar a página na tela. Confirmado pelo
+desenvolvedor em 2026-12-23.
 
 ## Comprovante (o arquivo)
 
@@ -240,6 +255,13 @@ pagamento, e o comprovante faz parte dele. Não existe "excluir comprovante", s�
 lançamento", que leva o arquivo. Descartados: excluir o comprovante excluir o lançamento (mesmo
 efeito, com dois caminhos para a mesma coisa) e o lançamento ficar sem o arquivo (lançamento de
 comprovante sem prova, impossível de auditar, e fora da proteção de arquivo idêntico).
+
+**No lançamento, o comprovante só abre ao tocar em "Ver comprovante",** sem prévia. Confirmado pelo
+desenvolvedor em 2026-12-23.
+
+**No MVP, quem tem acesso ao lançamento abre o comprovante sem que ele passe por antivírus.** Risco
+aceito pelo desenvolvedor em 2026-12-23: um arquivo malicioso enviado por alguém da rede pode chegar ao
+aparelho de um colega. O antivírus fica para depois do MVP.
 
 ## Requisito levantado — a resolver depois
 

@@ -14,7 +14,8 @@ avança; para o `GrupoEmpresa`, confirmado em 2026-11-13). Mecanismo concreto: o
 > **Exceção (2026-12-23): comprovante enviado e nunca confirmado.** O arquivo e os dados lidos dele
 > são apagados de vez depois de 24 horas. Ainda não são lançamento nem histórico financeiro. O
 > comprovante de lançamento salvo nunca entra nesta exceção. Confirmado pelo desenvolvedor. Ver
-> [`lancamentos.md`](lancamentos.md), "Comprovante enviado e ainda não confirmado".
+> [`lancamentos.md`](lancamentos.md), "Comprovante enviado e ainda não confirmado". Ao salvar o
+> lançamento, também é apagada a cópia dos dados lidos; o arquivo e o lançamento ficam.
 
 > **Nota (2026-11-12, `BE-02`):** as tabelas técnicas do login — claims, logins externos e
 > tokens do login — não são "registro" no sentido desta regra. Elas não guardam histórico

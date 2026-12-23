@@ -15,8 +15,8 @@ retenção definido, a exclusão lógica segue sendo a única forma de remoção
 automático por tempo.
 
 **Exceção: comprovante enviado e nunca confirmado**, que tem prazo e é apagado de vez. Confirmado pelo
-desenvolvedor em 2026-12-23. Ver [`lancamentos.md`](lancamentos.md), "Comprovante enviado e ainda não
-confirmado".
+desenvolvedor em 2026-12-23. A cópia dos dados lidos também é apagada quando o lançamento é salvo. Ver
+[`lancamentos.md`](lancamentos.md), "Comprovante enviado e ainda não confirmado".
 
 ## Plano futuro — expurgo físico de inativos
 
