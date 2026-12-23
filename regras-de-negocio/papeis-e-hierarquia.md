@@ -80,6 +80,11 @@ pelo desenvolvedor em 2026-12-05, na spec do BE-05 (critério C3). Durante o blo
 certa entra, e a mensagem é a mesma de senha errada. Entrar com a senha certa antes do quinto erro
 recomeça a contagem.
 
+**Errar a senha atual ao trocar a senha conta junto com os erros do login.** Confirmado pelo
+desenvolvedor em 2026-12-23 (BE-08). No quinto erro seguido, somando os dois lugares, a pessoa fica
+15 minutos sem poder entrar nem trocar a senha. Descartado: contar separado (daria a um invasor o
+dobro de tentativas).
+
 **Trocar a senha encerra as outras sessões da pessoa,** em todas as redes; a sessão em que ela trocou
 continua. Confirmado pelo desenvolvedor em 2026-12-22 (BE-08). Descartado: manter os outros aparelhos
 conectados (quem troca por desconfiar de alguém espera que esse alguém saia).
