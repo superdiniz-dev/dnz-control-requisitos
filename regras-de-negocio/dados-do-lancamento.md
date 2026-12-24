@@ -367,6 +367,12 @@ deixar o usuário decidir foi descartado — quem aprova sem ler duplicaria o va
 Se existir caso legítimo de dois lançamentos com o mesmo ID, ele entra como **regra explícita**,
 não como exceção decidida pelo usuário na hora.
 
+**ID lido errado logo depois da leitura: o app não oferece corrigir, no MVP.** Confirmado pelo
+desenvolvedor em 2026-12-24. Se a leitura trouxer, por engano, um ID que já está registrado, o app
+mostra o pagamento já registrado e não oferece trocar o ID ali. Quem estiver nesse caso lança à mão,
+com o ID certo. Já na conferência, se o ID repetido só aparecer ao salvar, a pessoa pode corrigi-lo e
+salvar de novo.
+
 **A unicidade vale por `Empresa`.** Confirmado em 2026-09-18. O mesmo ID da transação não se
 repete dentro de uma `Empresa`, seja qual for o tipo (gasto ou receita). Empresas diferentes podem
 ter o mesmo ID — é o caso legítimo do PIX entre duas empresas da mesma rede: gasto na que pagou,
