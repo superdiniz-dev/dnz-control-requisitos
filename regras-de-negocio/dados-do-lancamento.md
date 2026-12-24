@@ -28,6 +28,9 @@ Detalhes confirmados pelo desenvolvedor em 2026-12-23:
 - **Foto acima de 10 MB é reduzida antes do envio, e só a reduzida é guardada.** O original não fica no
   sistema.
 - **Foto acima de 64 megapixels é recusada,** com aviso para usar a resolução normal.
+- **Foto em HEIC,** o formato comum no iPhone, pode ser escolhida: o app a converte para JPEG antes de
+  enviar. Se não conseguir converter, recusa com aviso. O que fica guardado continua sendo só PDF, JPEG ou
+  PNG.
 - **"Fotografar" não aparece em computador,** mesmo com webcam. Ali, a pessoa escolhe um arquivo.
 
 ## Blocos de dados
