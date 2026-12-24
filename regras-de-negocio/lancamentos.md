@@ -228,6 +228,14 @@ desenvolvedor em 2026-12-23. Substitui a regra anterior de não guardar nada pen
 - **Quem abandona o envio manda o arquivo de novo.** O que foi apagado não se recupera. Vale também para
   quem sai da tela sem salvar antes das 24 horas: no MVP, não há lista de envios pendentes. Confirmado
   pelo desenvolvedor em 2026-12-23.
+- **Duas exceções raras ao prazo de 24 horas,** aceitas pelo desenvolvedor em 2026-12-24. Nas duas, o
+  arquivo não vira lançamento, e ninguém consegue abri-lo pelo sistema:
+  - **Envio interrompido.** Se o envio falha no meio e sobra um arquivo sem registro de quem o enviou,
+    ele pode ficar guardado por até 25 horas e 10 minutos.
+  - **Queda na hora de salvar.** Se o sistema trava por mais de 10 minutos enquanto salva e cai logo
+    depois, pode sobrar uma cópia do arquivo sem prazo para ser apagada. Os lançamentos salvos não são
+    afetados. A limpeza dessas cópias precisa existir antes de o sistema receber comprovantes reais
+    fora da máquina do desenvolvedor.
 - **Nunca vale para o comprovante de lançamento salvo**, mesmo que o lançamento seja excluído depois:
   esse segue a regra abaixo.
 
