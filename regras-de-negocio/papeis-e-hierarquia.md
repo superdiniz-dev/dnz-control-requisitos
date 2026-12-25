@@ -157,6 +157,28 @@ passa a poder ser enviado por e-mail, pela MillionSend, e a entrega por código,
 mantida para a ausência do e-mail. Os dois caminhos coexistem, e as demais regras do convite não
 mudam. Isto revê, na decisão de 2026-12-21, o "sem e-mail" e o adiamento da escolha do provedor.
 
+**Regras do convite por código no MVP.** Confirmadas pelo desenvolvedor em 2026-12-25.
+
+- **Prazo:** o código vale **7 dias**. Vencido, quem pode convidar gera outro código.
+- **Tentativas:** depois de **5 senhas erradas** com o código certo, o convite fica bloqueado, e só
+  um código novo o libera. É o mesmo número do login.
+- **Quem já tem outro acesso:** enquanto não existir a escolha de rede na entrada, quem já está em
+  outra rede, ou é Administrador, não pode aceitar um convite nem ser reativado em mais uma rede. A
+  outra rede conta mesmo desativada. O sistema recusa, sem dizer à Diretoria qual é o outro acesso.
+  O convite continua pendente.
+- **Convite de quem saiu:** quando a pessoa que gerou o código é excluída da rede, os convites
+  pendentes dela deixam de valer, e outra pessoa que possa convidar convida de novo. Exceção: o
+  código gerado por alguém atuando como Administrador continua valendo, porque essa permissão não
+  vem do vínculo com a rede.
+- **O convite não contorna a hierarquia da reativação** ([`exclusao-logica.md`](exclusao-logica.md)):
+  uma Diretoria excluída só volta por reativação ou convite do Administrador. Administrador excluído
+  não volta por convite.
+- **Empresas de quem volta:** o Gerente que volta como Gerente, reativado ou por convite, recupera
+  as empresas que tinha. Se volta como Diretoria, as atribuições são desativadas.
+- **Risco aceito no MVP:** quem convida vê o código e pode, com ele, definir a senha de quem ainda
+  não tem usuário, e descobrir se o e-mail já tem conta. Descartado: pessoa nova só entrar por
+  convite enviado ao e-mail dela, que atrasaria o convite até existir o envio por e-mail.
+
 **Nome e e-mail são da pessoa: só ela e o Administrador alteram.** Confirmado em 2026-11-08. A regra
 é igual para todos, tenha a pessoa uma rede ou várias, para nunca revelar que ela participa de outra
 rede. A Diretoria continua definindo o papel e as empresas atribuídas, e pode excluir o vínculo, mas
